@@ -1,0 +1,30 @@
+{
+  "grammars": [
+    {
+      "name": "pds",
+      "camelcase": "Pds",
+      "scope": "source.pds",
+      "path": ".",
+      "file-types": [
+        "pds"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "pds2 grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/deltarocks/tree-sitter-pds2"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "rust": true,
+    "python": true,
+    "go": false,
+    "swift": false,
+    "node": false
+  }
+}

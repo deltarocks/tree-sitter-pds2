@@ -1,0 +1,36 @@
+++++
+<p align="center">
+  <a href="https://delta.rocks/donate"><img alt="donate" src="https://delta.rocks/badge/backers.svg"></img></a>
+  <a href="./LICENSE"><img alt="license" src="https://delta.rocks/badge/License%20%c2%b7%20MIT%20%2f%20Apache%202.svg"></img></a>
+</p>
+++++
+
+A https://tree-sitter.github.io/tree-sitter/[tree-sitter] grammar for pds2 protocol definitions (`.pds`).
+
+== Installation
+
+TODO
+
+== Development
+
+=== Building
+
+[source,bash]
+----
+deno task install
+deno task build
+deno task test
+----
+
+== Links
+
+https://tree-sitter.github.io/tree-sitter/[Tree-sitter]:: The parser generator framework
+
+== License
+
+Licensed under either of:
+
+* Apache License, Version 2.0 (link:LICENSE-Apache-2.0[LICENSE-Apache-2.0])
+* MIT license (link:LICENSE-MIT[LICENSE-MIT])
+
+at your option.
