@@ -1,134 +1,128 @@
+const IDENT = /[a-zA-Z_][a-zA-Z_0-9]*/;
+
+function sep1(rule, separator) {
+    return seq(rule, repeat(seq(separator, rule)));
+}
+
+function commaList(rule) {
+    return optional(seq(sep1(rule, ','), optional(',')));
+}
+
 export default grammar({
     name: 'pds',
-    file_types: ['pds'],
+    file_types: ['pds', 'txtpds'],
 
-    conflicts: $ => [
-        [$.stringBlock, $.stringSingleline],
-        [$.item, $.boolean],
-    ],
+    extras: _ => [/\s/],
 
     rules: {
-        source_file: $ => repeat($.statement),
+        source_file: $ => choice(
+            seq(repeat($.block_attribute), repeat($.statement)),
+            $._expression,
+        ),
 
-        block: $ => seq(
-            $.lbrace,
-            repeat($.statement),
-            $.rbrace,
+        block_attribute: $ => seq(
+            '@!',
+            field('name', $.identifier),
+            $.value_chain,
+        ),
+
+        attribute: $ => seq(
+            '@',
+            field('name', $.identifier),
+            $.value_chain,
         ),
 
         statement: $ => seq(
             repeat($.attribute),
-            $.valueChain,
-            ";"
+            $.value_chain,
+            ';',
         ),
 
-        attributeName: $ => seq(
-            '@',
-            field('name', $.type_identifier)
+        value_chain: $ => sep1($._expression, '=>'),
+
+        _expression: $ => choice(
+            $.binary_expression,
+            $.parenthesized_expression,
+            $._value,
         ),
 
-        attribute: $ => seq(
-            $.attributeName,
-            ' ',
-            $.valueChain,
+        binary_expression: $ => choice(
+            ...[
+                ['+', 1],
+                ['-', 1],
+                ['*', 2],
+                ['/', 2],
+            ].map(([operator, precedence]) => prec.left(precedence, seq(
+                field('left', $._expression),
+                field('operator', operator),
+                field('right', $._expression),
+            ))),
         ),
 
-        value: $ => choice(
-            $.reference,
+        parenthesized_expression: $ => seq('(', $._expression, ')'),
+
+        _value: $ => choice(
             $.string,
+            $.string_block,
+            $.bytes,
             $.number,
+            $.float,
+            $.list,
+            $.record,
             $.item,
-            $.boolean,
+            $.reference,
         ),
 
-        referencePart: $ => seq(
-            optional('@'),
-            $.type_identifier,
-        ),
-        reference: $ => seq(
-            choice(
-                './',
-                repeat1('../'),
-            ),
-            repeat(seq(
-                $.referencePart,
-                '/',
-            )),
-            $.referencePart,
+        list: $ => seq('[', commaList($._expression), ']'),
+
+        record: $ => seq('(', commaList($.record_field), ')'),
+
+        record_field: $ => seq(
+            field('name', $.identifier),
+            ':',
+            field('value', $._expression),
         ),
 
-        number: $ => /[0-9]+/,
-
-        itemArg: $ => seq(
-            optional(seq(
-                $.pathIdent,
-                ":",
-            )),
-            $.value,
-        ),
-
-        item: $ => seq(
-            $.path,
-            optional(seq(
-                $.lparen,
-                repeat(seq($.itemArg, ',')),
-                $.itemArg,
-                $.rparen,
-            )),
-            optional($.block),
-        ),
-
-        valueChain: $ => seq(
-            repeat(
-                seq(
-                    $.value,
-                    $.rocket,
-                )
-            ),
-            $.value,
-        ),
-
-        string: $ => choice($.stringSingleline, $.stringBlock),
-        boolean: $ => choice(token('true'), token('false')),
-
-        stringSingleline: $ => token(/"[^"\n]*?"/),
-        stringBlock: $ => token(seq(
-            "\"\"\"\n",
-            /[^"]+/,
-            "\"\"\"",
+        item: $ => prec.right(seq(
+            field('path', $.path),
+            optional(field('arguments', $.arguments)),
+            optional(field('body', $.block)),
         )),
 
-        rootPath: $ => seq(
-            $.root,
-            $.pathDelim,
-        ),
-        pathItem: $ => seq(
-            $.pathIdent,
-            $.pathDelim,
-        ),
         path: $ => seq(
-            optional($.rootPath),
-            repeat($.pathItem),
-            $.type_identifier,
+            optional($.root),
+            repeat(seq(field('namespace', $.identifier), '::')),
+            field('name', $.identifier),
         ),
 
-        root: $ => token('root'),
-        pathDelim: $ => token('::'),
+        root: _ => token('root::'),
 
-        lparen: $ => token("("),
-        rparen: $ => token(")"),
+        arguments: $ => seq('(', commaList($.argument), ')'),
 
-        lbrace: $ => token("{"),
-        rbrace: $ => token("}"),
-
-        rocket: $ => token('=>'),
-        special_type: $ => choice(
-            'def',
-            'container',
-            'field',
-            'virtual_field',
+        argument: $ => seq(
+            optional(seq(field('name', $.identifier), ':')),
+            field('value', $._expression),
         ),
-        pathIdent: $ => $.type_identifier,
-        type_identifier: $ => token(/[a-zA-Z_][a-zA-Z_0-9]*/),
-    }
+
+        block: $ => seq(
+            '{',
+            repeat($.block_attribute),
+            repeat($.statement),
+            '}',
+        ),
+
+        reference: _ => token(seq(
+            choice('./', repeat1('../')),
+            sep1(seq(optional(choice('@', '$', '.')), IDENT), '/'),
+        )),
+
+        string: _ => token(/"([^"\\\n]|\\[\\"nrt0]|\\u\{[0-9a-fA-F]{1,6}\})*"/),
+        string_block: _ => token(/"""\r?\n([^"]|"[^"]|""[^"])*"""/),
+        bytes: _ => token(/b"([^"\\\n]|\\[\\"nrt0]|\\x[0-9a-fA-F]{2})*"/),
+
+        number: _ => token(choice(/0x[0-9a-fA-F]+/, /-?[0-9]+/)),
+        float: _ => token(/-?[0-9]+(\.[0-9]+([eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)/),
+
+        identifier: _ => IDENT,
+    },
 });

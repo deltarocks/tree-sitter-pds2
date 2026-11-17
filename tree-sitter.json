@@ -6,7 +6,8 @@
       "scope": "source.pds",
       "path": ".",
       "file-types": [
-        "pds"
+        "pds",
+        "txtpds"
       ],
       "highlights": "queries/highlights.scm"
     }
