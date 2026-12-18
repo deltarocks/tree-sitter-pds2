@@ -22,11 +22,19 @@
             "named": true
           },
           {
+            "type": "bits",
+            "named": true
+          },
+          {
             "type": "bytes",
             "named": true
           },
           {
             "type": "float",
+            "named": true
+          },
+          {
+            "type": "hex_bytes",
             "named": true
           },
           {
@@ -38,6 +46,10 @@
             "named": true
           },
           {
+            "type": "nibbles",
+            "named": true
+          },
+          {
             "type": "number",
             "named": true
           },
@@ -46,11 +58,23 @@
             "named": true
           },
           {
+            "type": "pattern_at",
+            "named": true
+          },
+          {
+            "type": "pattern_bind",
+            "named": true
+          },
+          {
             "type": "record",
             "named": true
           },
           {
             "type": "reference",
+            "named": true
+          },
+          {
+            "type": "renamed",
             "named": true
           },
           {
@@ -119,11 +143,19 @@
             "named": true
           },
           {
+            "type": "bits",
+            "named": true
+          },
+          {
             "type": "bytes",
             "named": true
           },
           {
             "type": "float",
+            "named": true
+          },
+          {
+            "type": "hex_bytes",
             "named": true
           },
           {
@@ -135,11 +167,23 @@
             "named": true
           },
           {
+            "type": "nibbles",
+            "named": true
+          },
+          {
             "type": "number",
             "named": true
           },
           {
             "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pattern_at",
+            "named": true
+          },
+          {
+            "type": "pattern_bind",
             "named": true
           },
           {
@@ -177,6 +221,10 @@
             "named": false
           },
           {
+            "type": "..",
+            "named": false
+          },
+          {
             "type": "/",
             "named": false
           }
@@ -191,11 +239,19 @@
             "named": true
           },
           {
+            "type": "bits",
+            "named": true
+          },
+          {
             "type": "bytes",
             "named": true
           },
           {
             "type": "float",
+            "named": true
+          },
+          {
+            "type": "hex_bytes",
             "named": true
           },
           {
@@ -207,11 +263,23 @@
             "named": true
           },
           {
+            "type": "nibbles",
+            "named": true
+          },
+          {
             "type": "number",
             "named": true
           },
           {
             "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pattern_at",
+            "named": true
+          },
+          {
+            "type": "pattern_bind",
             "named": true
           },
           {
@@ -328,11 +396,19 @@
           "named": true
         },
         {
+          "type": "bits",
+          "named": true
+        },
+        {
           "type": "bytes",
           "named": true
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "hex_bytes",
           "named": true
         },
         {
@@ -344,11 +420,23 @@
           "named": true
         },
         {
+          "type": "nibbles",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pattern_at",
+          "named": true
+        },
+        {
+          "type": "pattern_bind",
           "named": true
         },
         {
@@ -383,11 +471,19 @@
           "named": true
         },
         {
+          "type": "bits",
+          "named": true
+        },
+        {
           "type": "bytes",
           "named": true
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "hex_bytes",
           "named": true
         },
         {
@@ -399,11 +495,23 @@
           "named": true
         },
         {
+          "type": "nibbles",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pattern_at",
+          "named": true
+        },
+        {
+          "type": "pattern_bind",
           "named": true
         },
         {
@@ -462,6 +570,100 @@
     }
   },
   {
+    "type": "pattern_at",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "bytes",
+            "named": true
+          },
+          {
+            "type": "float",
+            "named": true
+          },
+          {
+            "type": "hex_bytes",
+            "named": true
+          },
+          {
+            "type": "item",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "nibbles",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "pattern_at",
+            "named": true
+          },
+          {
+            "type": "pattern_bind",
+            "named": true
+          },
+          {
+            "type": "record",
+            "named": true
+          },
+          {
+            "type": "reference",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "string_block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "pattern_bind",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "record",
     "named": true,
     "fields": {},
@@ -471,6 +673,10 @@
       "types": [
         {
           "type": "record_field",
+          "named": true
+        },
+        {
+          "type": "record_rest",
           "named": true
         }
       ]
@@ -499,11 +705,19 @@
             "named": true
           },
           {
+            "type": "bits",
+            "named": true
+          },
+          {
             "type": "bytes",
             "named": true
           },
           {
             "type": "float",
+            "named": true
+          },
+          {
+            "type": "hex_bytes",
             "named": true
           },
           {
@@ -515,11 +729,23 @@
             "named": true
           },
           {
+            "type": "nibbles",
+            "named": true
+          },
+          {
             "type": "number",
             "named": true
           },
           {
             "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pattern_at",
+            "named": true
+          },
+          {
+            "type": "pattern_bind",
             "named": true
           },
           {
@@ -543,6 +769,37 @@
     }
   },
   {
+    "type": "record_rest",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "renamed",
+    "named": true,
+    "fields": {
+      "alias": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -553,6 +810,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "bits",
           "named": true
         },
         {
@@ -568,6 +829,10 @@
           "named": true
         },
         {
+          "type": "hex_bytes",
+          "named": true
+        },
+        {
           "type": "item",
           "named": true
         },
@@ -576,11 +841,23 @@
           "named": true
         },
         {
+          "type": "nibbles",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pattern_at",
+          "named": true
+        },
+        {
+          "type": "pattern_bind",
           "named": true
         },
         {
@@ -638,11 +915,19 @@
           "named": true
         },
         {
+          "type": "bits",
+          "named": true
+        },
+        {
           "type": "bytes",
           "named": true
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "hex_bytes",
           "named": true
         },
         {
@@ -654,11 +939,23 @@
           "named": true
         },
         {
+          "type": "nibbles",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
         {
           "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pattern_at",
+          "named": true
+        },
+        {
+          "type": "pattern_bind",
           "named": true
         },
         {
@@ -679,6 +976,10 @@
         }
       ]
     }
+  },
+  {
+    "type": "$",
+    "named": false
   },
   {
     "type": "(",
@@ -702,6 +1003,10 @@
   },
   {
     "type": "-",
+    "named": false
+  },
+  {
+    "type": "..",
     "named": false
   },
   {
@@ -741,15 +1046,36 @@
     "named": false
   },
   {
+    "type": "as",
+    "named": false
+  },
+  {
+    "type": "bits",
+    "named": true
+  },
+  {
     "type": "bytes",
     "named": true
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "float",
     "named": true
   },
   {
+    "type": "hex_bytes",
+    "named": true
+  },
+  {
     "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "nibbles",
     "named": true
   },
   {

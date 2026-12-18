@@ -12,7 +12,9 @@ export default grammar({
     name: 'pds',
     file_types: ['pds', 'txtpds'],
 
-    extras: _ => [/\s/],
+    word: $ => $.identifier,
+
+    extras: $ => [/\s/, $.comment],
 
     rules: {
         source_file: $ => choice(
@@ -48,10 +50,11 @@ export default grammar({
 
         binary_expression: $ => choice(
             ...[
-                ['+', 1],
-                ['-', 1],
-                ['*', 2],
-                ['/', 2],
+                ['..', 1],
+                ['+', 2],
+                ['-', 2],
+                ['*', 3],
+                ['/', 3],
             ].map(([operator, precedence]) => prec.left(precedence, seq(
                 field('left', $._expression),
                 field('operator', operator),
@@ -65,23 +68,52 @@ export default grammar({
             $.string,
             $.string_block,
             $.bytes,
+            $.bits,
+            $.nibbles,
+            $.hex_bytes,
             $.number,
             $.float,
             $.list,
             $.record,
+            $.pattern_at,
+            $.pattern_bind,
             $.item,
             $.reference,
         ),
 
         list: $ => seq('[', commaList($._expression), ']'),
 
-        record: $ => seq('(', commaList($.record_field), ')'),
+        record: $ => seq(
+            '(',
+            optional(choice(
+                $.record_rest,
+                seq(
+                    sep1($.record_field, ','),
+                    optional(seq(',', optional($.record_rest))),
+                ),
+            )),
+            ')',
+        ),
+
+        record_rest: _ => '..',
 
         record_field: $ => seq(
             field('name', $.identifier),
             ':',
             field('value', $._expression),
         ),
+
+        pattern_bind: $ => seq(
+            '$',
+            field('name', alias(token.immediate(IDENT), $.identifier)),
+        ),
+
+        pattern_at: $ => prec.right(1, seq(
+            '$',
+            field('name', alias(token.immediate(IDENT), $.identifier)),
+            '@',
+            field('pattern', $._value),
+        )),
 
         item: $ => prec.right(seq(
             field('path', $.path),
@@ -101,7 +133,13 @@ export default grammar({
 
         argument: $ => seq(
             optional(seq(field('name', $.identifier), ':')),
-            field('value', $._expression),
+            field('value', choice($.renamed, $._expression)),
+        ),
+
+        renamed: $ => seq(
+            field('path', $.path),
+            'as',
+            field('alias', $.identifier),
         ),
 
         block: $ => seq(
@@ -119,9 +157,14 @@ export default grammar({
         string: _ => token(/"([^"\\\n]|\\[\\"nrt0]|\\u\{[0-9a-fA-F]{1,6}\})*"/),
         string_block: _ => token(/"""\r?\n([^"]|"[^"]|""[^"])*"""/),
         bytes: _ => token(/b"([^"\\\n]|\\[\\"nrt0]|\\x[0-9a-fA-F]{2})*"/),
+        bits: _ => token(/'b[01]+/),
+        nibbles: _ => token(/'h[0-9a-fA-F]+/),
+        hex_bytes: _ => token(/'x[0-9a-fA-F]+/),
 
-        number: _ => token(choice(/0x[0-9a-fA-F]+/, /-?[0-9]+/)),
+        number: _ => token(choice(/-?0x[0-9a-fA-F]+/, /-?0b[01]+/, /-?[0-9]+/)),
         float: _ => token(/-?[0-9]+(\.[0-9]+([eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)/),
+
+        comment: _ => token(seq('//', /[^\r\n]*/)),
 
         identifier: _ => IDENT,
     },

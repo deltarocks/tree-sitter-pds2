@@ -1,0 +1,295 @@
+================================================================================
+imports, comments, bit/nibble/hex literals, concat, and patterns
+================================================================================
+
+// Line comment
+import("specializer:csn1", container as bits_container, ns::Item as LocalItem, choice);
+
+def(Flags) => bits_to(octets: 1) => choice {
+	variant(req, bits: 'b0) => bits_container {
+		field(x) => uint8(size: 7);
+	};
+	variant(resp, bits: 'b1) => void;
+};
+
+const(bits_val) => 'b01 .. 'h0f .. 'xdeadbeef;
+const(nums) => [-0xff, 0b1010, -0b11];
+
+def(Header) => container {
+	virtual_field(
+		flags,
+		value: match(./body) {
+			(req: $r) => (req: (x: ./$r/x));
+			$whole @ (resp: (a: 1, ..)) => ./$whole;
+			(..) => resp;
+			_ => resp;
+		},
+	) => Flags;
+
+	field(body) => union(tag: ../flags) {
+		variant(req, match: (req: $f)) => u8;
+		variant(resp, match: resp) => void;
+	};
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (statement
+    (value_chain
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (string))
+          (argument
+            (renamed
+              (path
+                (identifier))
+              (identifier)))
+          (argument
+            (renamed
+              (path
+                (identifier)
+                (identifier))
+              (identifier)))
+          (argument
+            (item
+              (path
+                (identifier))))))))
+  (statement
+    (value_chain
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (item
+              (path
+                (identifier))))))
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (identifier)
+            (number))))
+      (item
+        (path
+          (identifier))
+        (block
+          (statement
+            (value_chain
+              (item
+                (path
+                  (identifier))
+                (arguments
+                  (argument
+                    (item
+                      (path
+                        (identifier))))
+                  (argument
+                    (identifier)
+                    (bits))))
+              (item
+                (path
+                  (identifier))
+                (block
+                  (statement
+                    (value_chain
+                      (item
+                        (path
+                          (identifier))
+                        (arguments
+                          (argument
+                            (item
+                              (path
+                                (identifier))))))
+                      (item
+                        (path
+                          (identifier))
+                        (arguments
+                          (argument
+                            (identifier)
+                            (number))))))))))
+          (statement
+            (value_chain
+              (item
+                (path
+                  (identifier))
+                (arguments
+                  (argument
+                    (item
+                      (path
+                        (identifier))))
+                  (argument
+                    (identifier)
+                    (bits))))
+              (item
+                (path
+                  (identifier)))))))))
+  (statement
+    (value_chain
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (item
+              (path
+                (identifier))))))
+      (binary_expression
+        (binary_expression
+          (bits)
+          (nibbles))
+        (hex_bytes))))
+  (statement
+    (value_chain
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (item
+              (path
+                (identifier))))))
+      (list
+        (number)
+        (number)
+        (number))))
+  (statement
+    (value_chain
+      (item
+        (path
+          (identifier))
+        (arguments
+          (argument
+            (item
+              (path
+                (identifier))))))
+      (item
+        (path
+          (identifier))
+        (block
+          (statement
+            (value_chain
+              (item
+                (path
+                  (identifier))
+                (arguments
+                  (argument
+                    (item
+                      (path
+                        (identifier))))
+                  (argument
+                    (identifier)
+                    (item
+                      (path
+                        (identifier))
+                      (arguments
+                        (argument
+                          (reference)))
+                      (block
+                        (statement
+                          (value_chain
+                            (record
+                              (record_field
+                                (identifier)
+                                (pattern_bind
+                                  (identifier))))
+                            (record
+                              (record_field
+                                (identifier)
+                                (record
+                                  (record_field
+                                    (identifier)
+                                    (reference)))))))
+                        (statement
+                          (value_chain
+                            (pattern_at
+                              (identifier)
+                              (record
+                                (record_field
+                                  (identifier)
+                                  (record
+                                    (record_field
+                                      (identifier)
+                                      (number))
+                                    (record_rest)))))
+                            (reference)))
+                        (statement
+                          (value_chain
+                            (record
+                              (record_rest))
+                            (item
+                              (path
+                                (identifier)))))
+                        (statement
+                          (value_chain
+                            (item
+                              (path
+                                (identifier)))
+                            (item
+                              (path
+                                (identifier))))))))))
+              (item
+                (path
+                  (identifier)))))
+          (statement
+            (value_chain
+              (item
+                (path
+                  (identifier))
+                (arguments
+                  (argument
+                    (item
+                      (path
+                        (identifier))))))
+              (item
+                (path
+                  (identifier))
+                (arguments
+                  (argument
+                    (identifier)
+                    (reference)))
+                (block
+                  (statement
+                    (value_chain
+                      (item
+                        (path
+                          (identifier))
+                        (arguments
+                          (argument
+                            (item
+                              (path
+                                (identifier))))
+                          (argument
+                            (identifier)
+                            (record
+                              (record_field
+                                (identifier)
+                                (pattern_bind
+                                  (identifier)))))))
+                      (item
+                        (path
+                          (identifier)))))
+                  (statement
+                    (value_chain
+                      (item
+                        (path
+                          (identifier))
+                        (arguments
+                          (argument
+                            (item
+                              (path
+                                (identifier))))
+                          (argument
+                            (identifier)
+                            (item
+                              (path
+                                (identifier))))))
+                      (item
+                        (path
+                          (identifier))))))))))))))
